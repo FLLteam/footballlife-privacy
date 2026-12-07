@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-language="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -201,7 +201,111 @@
         border-color: rgba(72,184,139,.32);
       }
     }
+
+    /* Only the selected language is shown, including before JavaScript starts. */
+    html[data-language="en"] article[lang="uk"],
+    html[data-language="uk"] article[lang="en"],
+    [hidden] { display: none !important; }
+    header { align-items: center; flex-wrap: wrap; }
+    .header-title { flex: 1 1 240px; min-width: 0; }
+    h1 { white-space: normal; overflow: visible; overflow-wrap: anywhere; }
+    .language-switch { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+    .language-label { color: var(--muted); font-size: 13px; margin-right: 4px; }
+    .language-button {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 54px; height: 46px; padding: 8px;
+      border: 2px solid var(--stroke); border-radius: 12px;
+      background: var(--panel); cursor: pointer; color: var(--text);
+    }
+    .language-button svg { display: block; width: 32px; height: 22px; border-radius: 3px; }
+    .language-button[aria-pressed="true"] {
+      border-color: var(--accent2); background: rgba(56,152,104,.24);
+      box-shadow: 0 0 0 2px rgba(72,184,139,.12);
+    }
+    .language-button:hover { border-color: var(--accent2); }
+    .language-button:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+    .document-nav { margin: 18px 0; }
+    .card { min-width: 0; overflow-wrap: anywhere; }
+    @media (max-width: 480px) {
+      .wrap { padding-top: 16px; }
+      header { padding: 16px; }
+      h1 { font-size: 20px; }
+      .language-switch { width: 100%; justify-content: flex-end; }
+      .language-label { margin-right: auto; }
+    }
   </style>
 </head>
 
-<body><div class="wrap"><header><div><h1>Football Life: Soccer Career</h1><p class="sub">Terms of Service / Умови користування · 2026-12-07</p></div></header><nav style="margin:18px 0"><a href="index.html">Privacy Policy</a> · <a href="#english">English</a> · <a href="#ukrainian">Українська</a></nav><main><article class="card span2" id="english" lang="en"><h2>Football Life: Soccer Career — Terms of Service</h2><p>Last updated: 7 December 2026</p><h3>1. About these terms</h3><p>These terms apply to your use of Football Life: Soccer Career (the Game). By using the Game, you agree to these terms. If you do not agree, stop using and uninstall the Game. If you are not old enough to enter into an agreement under the laws where you live, a parent or guardian should review these terms with you.</p><h3>2. Permission to play</h3><p>The developer grants you a personal, non-exclusive, non-transferable permission to install and play the Game for lawful, non-commercial entertainment. The Game, its software and original content remain the property of their respective owners. These terms do not transfer ownership of the Game to you.</p><h3>3. Fair use</h3><p>Do not redistribute or sell the Game without permission, use it for unlawful purposes, interfere with its operation or third-party services, or infringe other people&#x27;s rights. Restrictions on modification or reverse engineering apply only to the extent permitted by applicable law.</p><h3>4. Game progress</h3><p>Game progress and settings are stored locally on your device. Uninstalling the Game, clearing its data, device failure or changing devices may cause progress to be lost. Do not assume progress is backed up or synchronized. In-game money, player values, achievements and results are gameplay elements and have no real-world monetary value.</p><h3>5. Advertising and external services</h3><p>The Game includes advertising and may open third-party services such as Google Play, your browser, email application or sharing menu when you choose an action. Those services have their own terms and privacy practices. The developer does not control third-party websites or services.</p><h3>6. Privacy and support</h3><p>Information about data handling is available in the Privacy Policy:<br>https://fllteam.github.io/footballlife-privacy/<br>If you contact support, the information you choose to send is used to respond to your request. Do not include passwords or sensitive information in your message.</p><h3>7. Updates and availability</h3><p>Features, game balance and technical requirements may change through updates. The developer aims to maintain the Game but does not promise uninterrupted operation or compatibility with every device. Material changes to these terms will be published with an updated date. Applicable law determines when notice or additional agreement is required.</p><h3>8. Your rights</h3><p>To the extent permitted by law, the Game is provided as available, without a promise that it will be free of errors. Nothing in these terms excludes mandatory consumer rights, statutory warranties, or liability that cannot legally be excluded or limited. Any applicable Google Play terms also continue to apply.</p><h3>9. Contact</h3><p>For questions about these terms or help with the Game:<br>bbusters.2024@gmail.com</p></article><article class="card span2" id="ukrainian" lang="uk"><h2>Football Life: Soccer Career — Умови користування</h2><p>Оновлено: 7 грудня 2026 року</p><h3>1. Про ці умови</h3><p>Ці умови регулюють користування Football Life: Soccer Career (Гра). Користуючись Грою, ви погоджуєтеся з цими умовами. Якщо ви не погоджуєтеся, припиніть користування та видаліть Гру. Якщо за законодавством вашої країни ви ще не можете самостійно укладати угоди, ознайомтеся з умовами разом із батьками або опікуном.</p><h3>2. Дозвіл на користування</h3><p>Розробник надає вам особистий, невиключний дозвіл установлювати та використовувати Гру для законних некомерційних розваг без права передачі цього дозволу іншій особі. Гра, її програмне забезпечення й оригінальні матеріали залишаються власністю відповідних правовласників. Ці умови не передають вам право власності на Гру.</p><h3>3. Належне використання</h3><p>Не поширюйте й не продавайте Гру без дозволу, не використовуйте її в незаконних цілях, не перешкоджайте її роботі чи роботі сторонніх сервісів і не порушуйте права інших осіб. Обмеження щодо модифікації чи зворотного розроблення діють лише в межах, дозволених застосовним законодавством.</p><h3>4. Ігровий прогрес</h3><p>Прогрес і налаштування зберігаються локально на вашому пристрої. Видалення Гри, очищення її даних, несправність або зміна пристрою можуть призвести до втрати прогресу. Не вважайте, що прогрес автоматично копіюється чи синхронізується. Ігрові гроші, вартість футболістів, досягнення та результати є елементами гри й не мають реальної грошової вартості.</p><h3>5. Реклама та зовнішні сервіси</h3><p>Гра містить рекламу та може відкривати сторонні сервіси, зокрема Google Play, браузер, поштову програму чи меню поширення, коли ви обираєте відповідну дію. Такі сервіси мають власні умови й правила конфіденційності. Розробник не контролює сторонні сайти чи сервіси.</p><h3>6. Конфіденційність і підтримка</h3><p>Інформація про обробку даних наведена в Політиці конфіденційності:<br>https://fllteam.github.io/footballlife-privacy/<br>Якщо ви звертаєтеся до підтримки, надана вами інформація використовується для відповіді на звернення. Не надсилайте паролі чи чутливу інформацію.</p><h3>7. Оновлення та доступність</h3><p>Функції, ігровий баланс і технічні вимоги можуть змінюватися з оновленнями. Розробник прагне підтримувати Гру, але не обіцяє безперервної роботи чи сумісності з кожним пристроєм. Істотні зміни цих умов публікуватимуться з новою датою оновлення. Потреба в повідомленні чи додатковій згоді визначається застосовним законодавством.</p><h3>8. Ваші права</h3><p>У межах, дозволених законом, Гра надається за наявною доступністю без обіцянки повної відсутності помилок. Ці умови не обмежують обов&#x27;язкові права споживачів, законодавчі гарантії та відповідальність, яку не можна законно виключити чи обмежити. Застосовні умови Google Play також залишаються чинними.</p><h3>9. Контакт</h3><p>Із запитаннями щодо цих умов або допомоги з Грою звертайтеся:<br>bbusters.2024@gmail.com</p></article></main><footer>Football Life: Soccer Career · <a href="mailto:bbusters.2024@gmail.com">bbusters.2024@gmail.com</a></footer></div></body></html>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="header-title">
+        <h1>Football Life: Soccer Career</h1>
+        <p class="sub" data-i18n="subtitle">Terms of Service · 7 December 2026</p>
+      </div>
+      <div class="language-switch" role="group" aria-label="Language" id="language-switch">
+        <span class="language-label" data-i18n="language">Language</span>
+        <button class="language-button" type="button" data-language="en" aria-label="English" title="English" aria-pressed="true" lang="en">
+          <svg viewBox="0 0 60 40" aria-hidden="true" focusable="false">
+            <rect width="60" height="40" fill="#012169"/>
+            <path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="10"/>
+            <path d="M0 0L60 40M60 0L0 40" stroke="#c8102e" stroke-width="4"/>
+            <path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="16"/>
+            <path d="M30 0V40M0 20H60" stroke="#c8102e" stroke-width="9"/>
+          </svg>
+        </button>
+        <button class="language-button" type="button" data-language="uk" aria-label="Українська" title="Українська" aria-pressed="false" lang="uk">
+          <svg viewBox="0 0 60 40" aria-hidden="true" focusable="false">
+            <rect width="60" height="20" fill="#0057b7"/>
+            <rect y="20" width="60" height="20" fill="#ffd700"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <nav class="document-nav"><a href="index.html" data-i18n="privacy">Privacy Policy</a></nav>
+    <main><article class="card span2" id="english" lang="en"><h2>Football Life: Soccer Career — Terms of Service</h2><p>Last updated: 7 December 2026</p><h3>1. About these terms</h3><p>These terms apply to your use of Football Life: Soccer Career (the Game). By using the Game, you agree to these terms. If you do not agree, stop using and uninstall the Game. If you are not old enough to enter into an agreement under the laws where you live, a parent or guardian should review these terms with you.</p><h3>2. Permission to play</h3><p>The developer grants you a personal, non-exclusive, non-transferable permission to install and play the Game for lawful, non-commercial entertainment. The Game, its software and original content remain the property of their respective owners. These terms do not transfer ownership of the Game to you.</p><h3>3. Fair use</h3><p>Do not redistribute or sell the Game without permission, use it for unlawful purposes, interfere with its operation or third-party services, or infringe other people&#x27;s rights. Restrictions on modification or reverse engineering apply only to the extent permitted by applicable law.</p><h3>4. Game progress</h3><p>Game progress and settings are stored locally on your device. Uninstalling the Game, clearing its data, device failure or changing devices may cause progress to be lost. Do not assume progress is backed up or synchronized. In-game money, player values, achievements and results are gameplay elements and have no real-world monetary value.</p><h3>5. Advertising and external services</h3><p>The Game includes advertising and may open third-party services such as Google Play, your browser, email application or sharing menu when you choose an action. Those services have their own terms and privacy practices. The developer does not control third-party websites or services.</p><h3>6. Privacy and support</h3><p>Information about data handling is available in the Privacy Policy:<br>https://fllteam.github.io/footballlife-privacy/<br>If you contact support, the information you choose to send is used to respond to your request. Do not include passwords or sensitive information in your message.</p><h3>7. Updates and availability</h3><p>Features, game balance and technical requirements may change through updates. The developer aims to maintain the Game but does not promise uninterrupted operation or compatibility with every device. Material changes to these terms will be published with an updated date. Applicable law determines when notice or additional agreement is required.</p><h3>8. Your rights</h3><p>To the extent permitted by law, the Game is provided as available, without a promise that it will be free of errors. Nothing in these terms excludes mandatory consumer rights, statutory warranties, or liability that cannot legally be excluded or limited. Any applicable Google Play terms also continue to apply.</p><h3>9. Contact</h3><p>For questions about these terms or help with the Game:<br>bbusters.2024@gmail.com</p></article>
+<article class="card span2" id="ukrainian" lang="uk"><h2>Football Life: Soccer Career — Умови користування</h2><p>Оновлено: 7 грудня 2026 року</p><h3>1. Про ці умови</h3><p>Ці умови регулюють користування Football Life: Soccer Career (Гра). Користуючись Грою, ви погоджуєтеся з цими умовами. Якщо ви не погоджуєтеся, припиніть користування та видаліть Гру. Якщо за законодавством вашої країни ви ще не можете самостійно укладати угоди, ознайомтеся з умовами разом із батьками або опікуном.</p><h3>2. Дозвіл на користування</h3><p>Розробник надає вам особистий, невиключний дозвіл установлювати та використовувати Гру для законних некомерційних розваг без права передачі цього дозволу іншій особі. Гра, її програмне забезпечення й оригінальні матеріали залишаються власністю відповідних правовласників. Ці умови не передають вам право власності на Гру.</p><h3>3. Належне використання</h3><p>Не поширюйте й не продавайте Гру без дозволу, не використовуйте її в незаконних цілях, не перешкоджайте її роботі чи роботі сторонніх сервісів і не порушуйте права інших осіб. Обмеження щодо модифікації чи зворотного розроблення діють лише в межах, дозволених застосовним законодавством.</p><h3>4. Ігровий прогрес</h3><p>Прогрес і налаштування зберігаються локально на вашому пристрої. Видалення Гри, очищення її даних, несправність або зміна пристрою можуть призвести до втрати прогресу. Не вважайте, що прогрес автоматично копіюється чи синхронізується. Ігрові гроші, вартість футболістів, досягнення та результати є елементами гри й не мають реальної грошової вартості.</p><h3>5. Реклама та зовнішні сервіси</h3><p>Гра містить рекламу та може відкривати сторонні сервіси, зокрема Google Play, браузер, поштову програму чи меню поширення, коли ви обираєте відповідну дію. Такі сервіси мають власні умови й правила конфіденційності. Розробник не контролює сторонні сайти чи сервіси.</p><h3>6. Конфіденційність і підтримка</h3><p>Інформація про обробку даних наведена в Політиці конфіденційності:<br>https://fllteam.github.io/footballlife-privacy/<br>Якщо ви звертаєтеся до підтримки, надана вами інформація використовується для відповіді на звернення. Не надсилайте паролі чи чутливу інформацію.</p><h3>7. Оновлення та доступність</h3><p>Функції, ігровий баланс і технічні вимоги можуть змінюватися з оновленнями. Розробник прагне підтримувати Гру, але не обіцяє безперервної роботи чи сумісності з кожним пристроєм. Істотні зміни цих умов публікуватимуться з новою датою оновлення. Потреба в повідомленні чи додатковій згоді визначається застосовним законодавством.</p><h3>8. Ваші права</h3><p>У межах, дозволених законом, Гра надається за наявною доступністю без обіцянки повної відсутності помилок. Ці умови не обмежують обов&#x27;язкові права споживачів, законодавчі гарантії та відповідальність, яку не можна законно виключити чи обмежити. Застосовні умови Google Play також залишаються чинними.</p><h3>9. Контакт</h3><p>Із запитаннями щодо цих умов або допомоги з Грою звертайтеся:<br>bbusters.2024@gmail.com</p></article></main>
+<footer>Football Life: Soccer Career · <a href="mailto:bbusters.2024@gmail.com">bbusters.2024@gmail.com</a></footer></div>
+  <script>
+    (() => {
+      const storageKey = 'footballlife-language';
+      const copy = {
+        en: { subtitle: 'Terms of Service · 7 December 2026', language: 'Language', privacy: 'Privacy Policy', title: 'Terms of Service' },
+        uk: { subtitle: 'Умови користування · 7 грудня 2026 року', language: 'Мова', privacy: 'Політика конфіденційності', title: 'Умови користування' }
+      };
+      const fromHash = () => location.hash === '#ukrainian' ? 'uk' : location.hash === '#english' ? 'en' : null;
+      const setLanguage = (language, updateUrl) => {
+        if (!copy[language]) language = 'en';
+        document.documentElement.lang = language;
+        document.documentElement.dataset.language = language;
+        document.title = 'Football Life: Soccer Career — ' + copy[language].title;
+        document.querySelectorAll('article[lang]').forEach(article => {
+          article.hidden = article.lang !== language;
+        });
+        document.querySelectorAll('[data-i18n]').forEach(element => {
+          element.textContent = copy[language][element.dataset.i18n];
+        });
+        document.querySelectorAll('.language-button').forEach(button => {
+          button.setAttribute('aria-pressed', String(button.dataset.language === language));
+        });
+        document.getElementById('language-switch').setAttribute('aria-label', copy[language].language);
+        try { localStorage.setItem(storageKey, language); } catch (_) { /* Storage may be disabled. */ }
+        if (updateUrl) {
+          try { history.replaceState(null, '', language === 'uk' ? '#ukrainian' : '#english'); } catch (_) {}
+          window.scrollTo(0, 0);
+        }
+      };
+      let saved;
+      try { saved = localStorage.getItem(storageKey); } catch (_) {}
+      const preferred = (navigator.language || '').toLowerCase().startsWith('uk') ? 'uk' : 'en';
+      setLanguage(fromHash() || (copy[saved] ? saved : preferred), false);
+      document.querySelectorAll('.language-button').forEach(button => {
+        button.addEventListener('click', () => setLanguage(button.dataset.language, true));
+      });
+      window.addEventListener('hashchange', () => {
+        const language = fromHash();
+        if (language) setLanguage(language, false);
+      });
+    })();
+  </script>
+</body></html>
