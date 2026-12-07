@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-language="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="color-scheme" content="dark" />
-  <title>FootballLife — Privacy Policy</title>
-  <meta name="description" content="Privacy Policy for the FootballLife mobile game." />
+  <title>Football Life: Soccer Career — Privacy Policy</title>
+  <meta name="description" content="Privacy Policy for Football Life: Soccer Career." />
 
   <style>
     :root{
@@ -201,39 +201,77 @@
         border-color: rgba(72,184,139,.32);
       }
     }
+
+    /* Only the selected language is shown, including before JavaScript starts. */
+    html[data-language="en"] article[lang="uk"],
+    html[data-language="uk"] article[lang="en"],
+    [hidden] { display: none !important; }
+    header { align-items: center; flex-wrap: wrap; }
+    .header-title { flex: 1 1 240px; min-width: 0; }
+    h1 { white-space: normal; overflow: visible; overflow-wrap: anywhere; }
+    .language-switch { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+    .language-label { color: var(--muted); font-size: 13px; margin-right: 4px; }
+    .language-button {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 54px; height: 46px; padding: 8px;
+      border: 2px solid var(--stroke); border-radius: 12px;
+      background: var(--panel); cursor: pointer; color: var(--text);
+    }
+    .language-button svg { display: block; width: 32px; height: 22px; border-radius: 3px; }
+    .language-button[aria-pressed="true"] {
+      border-color: var(--accent2); background: rgba(56,152,104,.24);
+      box-shadow: 0 0 0 2px rgba(72,184,139,.12);
+    }
+    .language-button:hover { border-color: var(--accent2); }
+    .language-button:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+    .document-nav { margin: 18px 0; }
+    .card { min-width: 0; overflow-wrap: anywhere; }
+    @media (max-width: 480px) {
+      .wrap { padding-top: 16px; }
+      header { padding: 16px; }
+      h1 { font-size: 20px; }
+      .language-switch { width: 100%; justify-content: flex-end; }
+      .language-label { margin-right: auto; }
+    }
+
+    .policy-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .policy-language { min-width: 0; }
+    .card h2::before { flex: 0 0 10px; }
+    .policy-meta { margin-bottom: 18px; }
+    @media (min-width: 860px) { .policy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   </style>
 </head>
 
 <body>
   <div class="wrap">
-    <header>
-      <div class="brand">
-        <div class="badge" aria-hidden="true">
-          <!-- simple football-ish icon -->
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" stroke="rgba(232,242,238,.92)" stroke-width="1.8"/>
-            <path d="M12 7.2 15.2 9l-1.2 3.4H10L8.8 9 12 7.2Z" stroke="rgba(232,242,238,.92)" stroke-width="1.6" stroke-linejoin="round"/>
-            <path d="M8.8 9 6.4 10.3l.6 3.6 3 1.5" stroke="rgba(232,242,238,.75)" stroke-width="1.4" stroke-linecap="round"/>
-            <path d="M15.2 9 17.6 10.3l-.6 3.6-3 1.5" stroke="rgba(232,242,238,.75)" stroke-width="1.4" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div style="min-width:0">
-          <h1>FootballLife — Privacy Policy</h1>
-          <div class="sub">Applies to the FootballLife mobile game (Android / Google Play).</div>
-        </div>
+<header>
+      <div class="header-title">
+        <h1>Football Life: Soccer Career</h1>
+        <p class="sub" data-i18n="subtitle">Privacy Policy · 7 December 2026</p>
       </div>
-
-      <div class="meta">
-        <div class="pill"><span class="dot"></span><span>General audience • Ads enabled</span></div>
-        <div class="pill" title="Update this date when you change the policy">
-          Last updated: <strong>2026-12-07</strong>
-        </div>
+      <div class="language-switch" role="group" aria-label="Language" id="language-switch">
+        <span class="language-label" data-i18n="language">Language</span>
+        <button class="language-button" type="button" data-language="en" aria-label="English" title="English" aria-pressed="true" lang="en">
+          <svg viewBox="0 0 60 40" aria-hidden="true" focusable="false">
+            <rect width="60" height="40" fill="#012169"/>
+            <path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="10"/>
+            <path d="M0 0L60 40M60 0L0 40" stroke="#c8102e" stroke-width="4"/>
+            <path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="16"/>
+            <path d="M30 0V40M0 20H60" stroke="#c8102e" stroke-width="9"/>
+          </svg>
+        </button>
+        <button class="language-button" type="button" data-language="uk" aria-label="Українська" title="Українська" aria-pressed="false" lang="uk">
+          <svg viewBox="0 0 60 40" aria-hidden="true" focusable="false">
+            <rect width="60" height="20" fill="#0057b7"/>
+            <rect y="20" width="60" height="20" fill="#ffd700"/>
+          </svg>
+        </button>
       </div>
     </header>
-
-    <nav style="margin-top:18px"><a href="terms.html">Terms of Service / Умови користування</a></nav>
-
+    <nav class="document-nav"><a href="terms.html" data-i18n="terms">Terms of Service</a></nav>
+    <div class="policy-meta"><span class="pill"><span class="dot"></span><span data-i18n="audience">General audience • Ads enabled</span></span></div>
     <main>
+      <article class="policy-language span2" id="english" lang="en" aria-label="Privacy Policy"><div class="policy-grid">
       <section class="card span2">
         <h2>1. Information We Collect</h2>
         <p>
@@ -335,15 +373,113 @@
           <strong>Email:</strong> <a href="mailto:bbusters.2024@gmail.com">bbusters.2024@gmail.com</a>
         </p>
       </section>
+    </div></article>
+      <article class="policy-language span2" id="ukrainian" lang="uk" aria-label="Політика конфіденційності"><div class="policy-grid">
+      <section class="card span2">
+        <h2>1. Інформація, яку ми збираємо</h2>
+        <p>Гра <strong>не</strong> потребує облікового запису та безпосередньо <strong>не</strong> збирає, не зберігає й не передає персональні дані, як-от імена, адреси електронної пошти або номери телефонів.</p>
+        <p>Ігровий прогрес і налаштування зберігаються <strong>локально на пристрої користувача</strong> за допомогою локальних технологій зберігання, зокрема <strong>SQLite</strong>. Ці дані <strong>не залишають пристрій</strong> і <strong>недоступні нам</strong>.</p>
+        <div class="note">Примітка: якщо згодом буде додано хмарну синхронізацію, облікові записи, аналітику чи серверні профілі користувачів, необхідно оновити цю політику та форму «Безпека даних» у Google Play.</div>
+      </section>
+      <section class="card">
+        <h2>2. Інформація, що збирається автоматично</h2>
+        <p>Хоча сама Гра не збирає персональні дані, певна інформація може автоматично збиратися сторонніми сервісами, які використовує Гра, або платформою, зокрема:</p>
+        <ul>
+          <li>тип і модель пристрою;</li>
+          <li>операційна система та її версія;</li>
+          <li>мова та приблизна країна або регіон;</li>
+          <li>дані про використання застосунку, продуктивність і звіти про збої;</li>
+          <li>рекламні ідентифікатори для показу реклами й вимірювання її ефективності.</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>3. Реклама</h2>
+        <p>Гра показує рекламу, яку надають <strong>сторонні рекламні мережі</strong>. Ці сервіси можуть використовувати рекламні ідентифікатори та подібні технології для показу реклами й вимірювання її ефективності. Рекламні партнери обробляють дані відповідно до власних політик конфіденційності.</p>
+      </section>
+      <section class="card span2">
+        <h2>4. Сторонні сервіси</h2>
+        <p>Гра використовує сторонні сервіси, зокрема:</p>
+        <ul>
+          <li><strong>Unity Technologies</strong> — ігровий рушій і пов’язані сервіси;</li>
+          <li><strong>Google Play Services</strong> — платформа розповсюдження;</li>
+          <li><strong>рекламні сервіси</strong>, наприклад Unity Ads, Google AdMob або подібні постачальники.</li>
+        </ul>
+        <p>Ці сервіси можуть збирати інформацію, описану у відповідних політиках конфіденційності.</p>
+      </section>
+      <section class="card">
+        <h2>5. Як використовується інформація</h2>
+        <p>Автоматично зібрана інформація може використовуватися для:</p>
+        <ul>
+          <li>показу реклами;</li>
+          <li>моніторингу й покращення продуктивності та стабільності;</li>
+          <li>аналізу збоїв і технічних проблем;</li>
+          <li>покращення загального досвіду користування.</li>
+        </ul>
+        <p>Ми не використовуємо цю інформацію для встановлення особи користувачів.</p>
+      </section>
+      <section class="card">
+        <h2>6. Конфіденційність дітей</h2>
+        <p>Гра підходить для <strong>широкої аудиторії</strong> та не містить матеріалів із віковими обмеженнями. Ми свідомо не збираємо персональні дані дітей. Якщо ви вважаєте, що персональні дані дитини було зібрано, зв’яжіться з нами, і ми вживемо відповідних заходів.</p>
+      </section>
+      <section class="card span2">
+        <h2>7. Передача даних</h2>
+        <p>Ми <strong>не</strong> продаємо, не обмінюємо й не передаємо персональні дані третім особам. Сторонні сервіси можуть обробляти дані лише в обсязі, необхідному для роботи Гри, зокрема для реклами та послуг платформи.</p>
+      </section>
+      <section class="card">
+        <h2>8. Зміни до цієї політики</h2>
+        <p>Ця Політика конфіденційності може періодично оновлюватися. Усі зміни публікуватимуться на цій сторінці. Подальше користування Грою після внесення змін означає прийняття оновленої Політики конфіденційності.</p>
+      </section>
+      <section class="card">
+        <h2>9. Контакт</h2>
+        <p>Якщо ви звертаєтеся до підтримки, ми використовуємо надану вами інформацію для відповіді на звернення. Не надсилайте паролі чи чутливу інформацію. Із запитаннями щодо цієї Політики конфіденційності звертайтеся за адресою:</p>
+        <p><strong>Електронна пошта:</strong> <a href="mailto:bbusters.2024@gmail.com">bbusters.2024@gmail.com</a></p>
+      </section>
+</div></article>
     </main>
-
-    <footer>
-      © <span id="y"></span> FootballLife • Published for Google Play compliance
-    </footer>
+    <footer data-i18n="footer">FootballLife • Published for Google Play compliance</footer>
   </div>
-
-  <script>
-    document.getElementById('y').textContent = new Date().getFullYear();
+<script>
+    (() => {
+      const storageKey = 'footballlife-language';
+      const year = new Date().getFullYear();
+      const copy = {
+        en: { subtitle: 'Privacy Policy · 7 December 2026', language: 'Language', terms: 'Terms of Service', title: 'Privacy Policy', audience: 'General audience • Ads enabled', footer: '© ' + year + ' FootballLife • Published for Google Play compliance' },
+        uk: { subtitle: 'Політика конфіденційності · 7 грудня 2026 року', language: 'Мова', terms: 'Умови користування', title: 'Політика конфіденційності', audience: 'Широка аудиторія • Містить рекламу', footer: '© ' + year + ' FootballLife • Опубліковано для відповідності вимогам Google Play' }
+      };
+      const fromHash = () => location.hash === '#ukrainian' ? 'uk' : location.hash === '#english' ? 'en' : null;
+      const setLanguage = (language, updateUrl) => {
+        if (!copy[language]) language = 'en';
+        document.documentElement.lang = language;
+        document.documentElement.dataset.language = language;
+        document.title = 'Football Life: Soccer Career — ' + copy[language].title;
+        document.querySelectorAll('article[lang]').forEach(article => {
+          article.hidden = article.lang !== language;
+        });
+        document.querySelectorAll('[data-i18n]').forEach(element => {
+          element.textContent = copy[language][element.dataset.i18n];
+        });
+        document.querySelectorAll('.language-button').forEach(button => {
+          button.setAttribute('aria-pressed', String(button.dataset.language === language));
+        });
+        document.getElementById('language-switch').setAttribute('aria-label', copy[language].language);
+        try { localStorage.setItem(storageKey, language); } catch (_) { /* Storage may be disabled. */ }
+        if (updateUrl) {
+          try { history.replaceState(null, '', language === 'uk' ? '#ukrainian' : '#english'); } catch (_) {}
+          window.scrollTo(0, 0);
+        }
+      };
+      let saved;
+      try { saved = localStorage.getItem(storageKey); } catch (_) {}
+      const preferred = (navigator.language || '').toLowerCase().startsWith('uk') ? 'uk' : 'en';
+      setLanguage(fromHash() || (copy[saved] ? saved : preferred), false);
+      document.querySelectorAll('.language-button').forEach(button => {
+        button.addEventListener('click', () => setLanguage(button.dataset.language, true));
+      });
+      window.addEventListener('hashchange', () => {
+        const language = fromHash();
+        if (language) setLanguage(language, false);
+      });
+    })();
   </script>
 </body>
 </html>
