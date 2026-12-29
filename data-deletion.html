@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en" data-language="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>Football Life: Soccer Career — Data deletion</title>
+  <meta name="description" content="Data deletion for Football Life: Soccer Career." />
+
+  <style>
+    :root{
+      /* Palette sampled from the game screenshot */
+      --bg0: #081028;   /* deep stadium blue */
+      --bg1: #0B1734;
+      --panel: #202020; /* dark card */
+      --panel2:#303030; /* slightly lighter */
+      --stroke: rgba(255,255,255,.10);
+      --text: #E8F2EE;
+      --muted:#A7B7B1;
+      --accent:#389868; /* main green */
+      --accent2:#48B88B; /* lighter green */
+      --shadow: 0 18px 40px rgba(0,0,0,.45);
+      --radius: 16px;
+      --radius2: 22px;
+      --max: 980px;
+    }
+
+    *{ box-sizing: border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 20% -10%, rgba(56,152,104,.35), rgba(56,152,104,0) 60%),
+        radial-gradient(1000px 600px at 85% 10%, rgba(72,184,139,.22), rgba(72,184,139,0) 55%),
+        radial-gradient(900px 700px at 50% 120%, rgba(255,255,255,.08), rgba(255,255,255,0) 55%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+    }
+
+    a{ color: var(--accent2); text-decoration: none; }
+    a:hover{ text-decoration: underline; }
+
+    .wrap{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 28px 16px 56px;
+    }
+
+    header{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 16px;
+      padding: 18px 18px;
+      background: linear-gradient(180deg, rgba(48,48,48,.75), rgba(32,32,32,.75));
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .brand{
+      display:flex;
+      gap:14px;
+      align-items:center;
+      min-width: 0;
+    }
+
+    .badge{
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(72,184,139,.9), rgba(56,152,104,.6) 55%, rgba(56,152,104,.15) 100%),
+        linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,0));
+      border: 1px solid rgba(72,184,139,.55);
+      box-shadow: 0 10px 22px rgba(0,0,0,.35);
+      display:grid;
+      place-items:center;
+      flex: 0 0 auto;
+    }
+    .badge svg{ opacity:.95; }
+
+    h1{
+      margin:0;
+      font-size: 22px;
+      letter-spacing: .2px;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow:hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sub{
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .meta{
+      display:flex;
+      flex-direction:column;
+      align-items:flex-end;
+      gap:10px;
+      flex:0 0 auto;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(56,152,104,.55);
+      background: rgba(32,32,32,.55);
+      color: var(--text);
+      font-size: 12px;
+      letter-spacing: .2px;
+      white-space: nowrap;
+    }
+    .dot{
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent2);
+      box-shadow: 0 0 0 4px rgba(72,184,139,.18);
+    }
+
+    main{
+      margin-top: 18px;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .card{
+      padding: 18px 18px;
+      background: linear-gradient(180deg, rgba(48,48,48,.82), rgba(32,32,32,.82));
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .card h2{
+      margin:0 0 10px;
+      font-size: 16px;
+      letter-spacing: .3px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .card h2::before{
+      content:"";
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(56,152,104,.18);
+    }
+
+    .card p, .card li{
+      color: rgba(232,242,238,.92);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    .card p{ margin: 10px 0; }
+    .card ul{ margin: 10px 0 0 18px; }
+    .note{
+      margin-top: 12px;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(56,152,104,.35);
+      background: rgba(56,152,104,.10);
+      color: rgba(232,242,238,.95);
+      font-size: 13px;
+    }
+
+    footer{
+      margin-top: 18px;
+      color: rgba(167,183,177,.85);
+      font-size: 12px;
+      text-align:center;
+      padding: 10px 0 0;
+    }
+
+    @media (min-width: 860px){
+      main{ grid-template-columns: 1fr 1fr; }
+      .span2{ grid-column: 1 / -1; }
+    }
+
+    @media (prefers-reduced-motion: no-preference){
+      header, .card{
+        transition: transform .18s ease, border-color .18s ease;
+      }
+      header:hover, .card:hover{
+        transform: translateY(-2px);
+        border-color: rgba(72,184,139,.32);
+      }
+    }
+
+    /* Only the selected language is shown, including before JavaScript starts. */
+    html[data-language="en"] article[lang="uk"],
+    html[data-language="uk"] article[lang="en"],
+    [hidden] { display: none !important; }
+    header { align-items: center; flex-wrap: wrap; }
+    .header-title { flex: 1 1 240px; min-width: 0; }
+    h1 { white-space: normal; overflow: visible; overflow-wrap: anywhere; }
+    .language-switch { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+    .language-label { color: var(--muted); font-size: 13px; margin-right: 4px; }
+    .language-button {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 54px; height: 46px; padding: 8px;
+      border: 2px solid var(--stroke); border-radius: 12px;
+      background: var(--panel); cursor: pointer; color: var(--text);
+    }
+    .language-button svg { display: block; width: 32px; height: 22px; border-radius: 3px; }
+    .language-button[aria-pressed="true"] {
+      border-color: var(--accent2); background: rgba(56,152,104,.24);
+      box-shadow: 0 0 0 2px rgba(72,184,139,.12);
+    }
+    .language-button:hover { border-color: var(--accent2); }
+    .language-button:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+    .document-nav { margin: 18px 0; }
+    .card { min-width: 0; overflow-wrap: anywhere; }
+    @media (max-width: 480px) {
+      .wrap { padding-top: 16px; }
+      header { padding: 16px; }
+      h1 { font-size: 20px; }
+      .language-switch { width: 100%; justify-content: flex-end; }
+      .language-label { margin-right: auto; }
+    }
+
+    .policy-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .policy-language { min-width: 0; }
+    .card h2::before { flex: 0 0 10px; }
+    .policy-meta { margin-bottom: 18px; }
+    @media (min-width: 860px) { .policy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+<header>
+      <div class="header-title">
+        <h1>Football Life: Soccer Career</h1>
+        <p class="sub" data-i18n="subtitle">Data deletion · 29 December 2026</p>
+      </div>
+      <div class="language-switch" role="group" aria-label="Language" id="language-switch">
+        <span class="language-label" data-i18n="language">Language</span>
+        <button class="language-button" type="button" data-language="en" aria-label="English" title="English" aria-pressed="true" lang="en">
+          <svg viewBox="0 0 60 40" aria-hidden="true" focusable="false">
+            <rect width="60" height="40" fill="#012169"/>
+            <path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="10"/>
+            <path d="M0 0L60 40M60 0L0 40" stroke="#c8102e" stroke-width="4"/>
+            <path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="16"/>
+            <path d="M30 0V40M0 20H60" stroke="#c8102e" stroke-width="9"/>
+          </svg>
+        </button>
+        <button class="language-button" type="button" data-language="uk" aria-label="Українська" title="Українська" aria-pressed="false" lang="uk">
+          <svg viewBox="0 0 60 40" aria-hidden="true" focusable="false">
+            <rect width="60" height="20" fill="#0057b7"/>
+            <rect y="20" width="60" height="20" fill="#ffd700"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <nav class="document-nav"><a href="terms.html" data-i18n="terms">Terms of Service</a></nav>
+    <div class="policy-meta"><span class="pill"><span class="dot"></span><span data-i18n="audience">ByteBusters Team • 13+</span></span></div>
+    <main>
+<article class="policy-language span2" id="english" lang="en" aria-label="Request data deletion">
+<div class="policy-grid">
+<section class="card span2">
+<h2>Request data deletion</h2>
+<p>You can ask ByteBusters Team to delete personal data even if you have uninstalled Football Life: Soccer Career. You can keep your careers. A parent or guardian may also write on a child’s behalf.</p>
+<p><strong><a href="mailto:bbusters.2024@gmail.com?subject=Football%20Life%20%E2%80%94%20Data%20Deletion%20Request&amp;body=Hello%2C%0D%0APlease%20delete%20my%20personal%20data%20for%20Football%20Life%3A%20Soccer%20Career%20(Android).%0D%0AScope%20of%20request%3A%0D%0AAdditional%20details%20(optional)%3A">Open email template</a></strong></p>
+<p>If the link doesn’t open, email <strong>bbusters.2024@gmail.com</strong>. Tell us the game name and what you want deleted, such as support messages, analytics, crash reports or advertising data. You can ask about all of them. Please don’t attach saves, logs, passwords, dates of birth or device IDs.</p>
+<p>Review the message and press Send in your email app. Opening this page or the template sends no request and changes no game settings.</p>
+</section>
+<section class="card">
+<h2>What happens next</h2>
+<p>There are no game accounts. Your email alone may not identify your installation. If you want server data deleted, contact us before clearing the game if possible. We may need a separate verification step.</p>
+<p>We’ll check what we can locate, process your request and explain the outcome, including any data we must keep, why and for how long. If we can’t match the records, we’ll explain your options.</p>
+</section>
+<section class="card">
+<h2>Google and Firebase</h2>
+<p>For Analytics, Crashlytics or Remote Config, write to us even if you’re unsure which service was used. We’ll check the relevant service. Resetting an installation ID does not erase past Analytics events. <a href="https://firebase.google.com/support/privacy">Firebase privacy and retention</a></p>
+</section>
+<section class="card">
+<h2>Unity Ads</h2>
+<p>For advertising data, contact us or use the rights request options in <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity’s privacy policy for players</a>. You don’t need to watch an ad to contact us.</p>
+</section>
+<section class="card">
+<h2>Change future permissions</h2>
+<p>Open Settings → Privacy in the game, turn off the permissions you want to withdraw and save your choices. This does not erase data already sent.</p>
+</section>
+<section class="card">
+<h2>Optional — clear local game data</h2>
+<p><strong>This permanently removes all local careers, age settings and preferences on this device.</strong> Skip this step to keep your progress. Clearing storage does not delete server records.</p>
+<p>On Android, open Settings → Apps → Football Life → Storage → Clear data or Clear storage. Labels vary by device.</p>
+<p><a href="index.html#english">Data deletion and retention periods</a></p>
+</section>
+</div>
+</article>
+<article class="policy-language span2" id="ukrainian" lang="uk" aria-label="Запит на видалення даних">
+<div class="policy-grid">
+<section class="card span2">
+<h2>Запит на видалення даних</h2>
+<p>Ви можете попросити ByteBusters Team видалити персональні дані, навіть якщо вже видалили Football Life: Soccer Career. Кар’єри можна зберегти. Батьки або опікун можуть звернутися від імені дитини.</p>
+<p><strong><a href="mailto:bbusters.2024@gmail.com?subject=Football%20Life%20%E2%80%94%20Data%20Deletion%20Request&amp;body=%D0%94%D0%BE%D0%B1%D1%80%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C!%0D%0A%D0%9F%D1%80%D0%BE%D1%88%D1%83%20%D0%B2%D0%B8%D0%B4%D0%B0%D0%BB%D0%B8%D1%82%D0%B8%20%D0%BC%D0%BE%D1%97%20%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%96%20%D0%B4%D0%B0%D0%BD%D1%96%20%D0%B7%20Football%20Life%3A%20Soccer%20Career%20(Android).%0D%0A%D0%AF%D0%BA%D1%96%20%D0%B4%D0%B0%D0%BD%D1%96%20%D0%B2%D0%B8%D0%B4%D0%B0%D0%BB%D0%B8%D1%82%D0%B8%3A%0D%0A%D0%94%D0%BE%D0%B4%D0%B0%D1%82%D0%BA%D0%BE%D0%B2%D0%B0%20%D1%96%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D1%96%D1%8F%20(%D0%B7%D0%B0%20%D0%B1%D0%B0%D0%B6%D0%B0%D0%BD%D0%BD%D1%8F%D0%BC)%3A">Відкрити шаблон листа</a></strong></p>
+<p>Якщо посилання не працює, напишіть на <strong>bbusters.2024@gmail.com</strong>. Укажіть назву гри та що саме видалити, наприклад листування з підтримкою, аналітику, звіти про збої чи рекламні дані. Можна запитати видалення всіх цих даних. Не надсилайте збереження, журнали, паролі, дати народження чи ідентифікатори пристрою.</p>
+<p>Перегляньте лист і натисніть «Надіслати» в поштовому застосунку. Відкриття сторінки або шаблону не надсилає запит і не змінює налаштувань гри.</p>
+</section>
+<section class="card">
+<h2>Що відбувається після звернення</h2>
+<p>У грі немає облікових записів. Лише за електронною адресою ми можемо не знайти вашу інсталяцію. Якщо хочете видалити дані із серверів, за можливості зверніться до нас до очищення гри. Може знадобитися окрема перевірка.</p>
+<p>Ми перевіримо, які дані можемо знайти, опрацюємо запит і повідомимо результат. Пояснимо, що маємо зберегти, чому й на який строк. Якщо не вдасться пов’язати записи з вами, пояснимо, які є варіанти.</p>
+</section>
+<section class="card">
+<h2>Google і Firebase</h2>
+<p>Щодо Analytics, Crashlytics чи Remote Config напишіть нам, навіть якщо не знаєте, який саме сервіс використовувався. Ми перевіримо відповідний сервіс. Скидання ідентифікатора інсталяції не видаляє попередніх подій Analytics. <a href="https://firebase.google.com/support/privacy">Конфіденційність і строки зберігання у Firebase</a></p>
+</section>
+<section class="card">
+<h2>Unity Ads</h2>
+<p>Щодо рекламних даних зверніться до нас або скористайтеся способами подання запиту з <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">політики Unity для гравців</a>. Щоб написати нам, переглядати рекламу не потрібно.</p>
+</section>
+<section class="card">
+<h2>Як змінити дозволи на майбутнє</h2>
+<p>У грі відкрийте Налаштування → Конфіденційність, вимкніть потрібні дозволи й збережіть вибір. Це не видалить уже передані дані.</p>
+</section>
+<section class="card">
+<h2>За бажанням — очищення локальних даних гри</h2>
+<p><strong>Ви безповоротно втратите всі локальні кар’єри, вікові налаштування та інші параметри на цьому пристрої.</strong> Пропустіть цей крок, щоб зберегти прогрес. Очищення сховища не видаляє даних на серверах.</p>
+<p>В Android відкрийте Налаштування → Програми → Football Life → Сховище → Очистити дані або Очистити сховище. Назви залежать від пристрою.</p>
+<p><a href="index.html#ukrainian">Видалення даних та строки зберігання</a></p>
+</section>
+</div>
+</article>
+</main>
+    <footer data-i18n="footer">ByteBusters Team</footer>
+  </div>
+<script>
+    (() => {
+      const storageKey = 'footballlife-language';
+      const year = new Date().getFullYear();
+      const copy = {
+        en: { subtitle: 'Data deletion · 29 December 2026', language: 'Language', terms: 'Terms of Service', title: 'Data deletion', audience: 'ByteBusters Team • 13+', footer: '© ' + year + ' ByteBusters Team' },
+        uk: { subtitle: 'Видалення даних · 29 грудня 2026 року', language: 'Мова', terms: 'Умови користування', title: 'Видалення даних', audience: 'ByteBusters Team • 13+', footer: '© ' + year + ' ByteBusters Team' }
+      };
+      const fromHash = () => location.hash === '#ukrainian' ? 'uk' : location.hash === '#english' ? 'en' : null;
+      const setLanguage = (language, updateUrl) => {
+        if (!copy[language]) language = 'en';
+        document.documentElement.lang = language;
+        document.querySelector('.document-nav a').hash = language === 'uk' ? 'ukrainian' : 'english';
+        document.documentElement.dataset.language = language;
+        document.title = 'Football Life: Soccer Career — ' + copy[language].title;
+        document.querySelectorAll('article[lang]').forEach(article => {
+          article.hidden = article.lang !== language;
+        });
+        document.querySelectorAll('[data-i18n]').forEach(element => {
+          element.textContent = copy[language][element.dataset.i18n];
+        });
+        document.querySelectorAll('.language-button').forEach(button => {
+          button.setAttribute('aria-pressed', String(button.dataset.language === language));
+        });
+        document.getElementById('language-switch').setAttribute('aria-label', copy[language].language);
+        try { localStorage.setItem(storageKey, language); } catch (_) { /* Storage may be disabled. */ }
+        if (updateUrl) {
+          try { history.replaceState(null, '', language === 'uk' ? '#ukrainian' : '#english'); } catch (_) {}
+          window.scrollTo(0, 0);
+        }
+      };
+      let saved;
+      try { saved = localStorage.getItem(storageKey); } catch (_) {}
+      const preferred = (navigator.language || '').toLowerCase().startsWith('uk') ? 'uk' : 'en';
+      setLanguage(fromHash() || (copy[saved] ? saved : preferred), false);
+      document.querySelectorAll('.language-button').forEach(button => {
+        button.addEventListener('click', () => setLanguage(button.dataset.language, true));
+      });
+      window.addEventListener('hashchange', () => {
+        const language = fromHash();
+        if (language) setLanguage(language, false);
+      });
+    })();
+  </script>
+</body>
+</html>
